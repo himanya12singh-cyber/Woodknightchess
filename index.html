@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoodKnight Chess – Play Chess vs Stockfish Bots with Game Review</title>
+<meta name="description" content="WoodKnight Chess: play free online chess against 9 bot levels from 200 to 3000 Elo on a wooden board, then review your game with Stockfish like chess.com.">
+<meta name="keywords" content="WoodKnight Chess, play chess online, chess bots, stockfish game review, chess elo bots">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>♞ WoodKnight Chess</h1><p>Play bots from 200 to 3000 Elo, then review every move with Stockfish.</p></header>
+
+<main>
+  <section id="boardWrap">
+    <div class="player" id="topName"></div>
+    <div class="boardRow">
+      <div id="evalBar" hidden><div id="evalFill"></div><span id="evalTxt">0.0</span></div>
+      <div id="board" aria-label="Chess board"></div>
+    </div>
+    <div class="player" id="botName"></div>
+  </section>
+
+  <aside>
+    <!-- Menu -->
+    <div id="menu" class="panel">
+      <h2>Choose your opponent</h2>
+      <div id="levels"></div>
+      <h3>Play as</h3>
+      <div class="seg" id="colorSeg">
+        <button data-c="w" class="on">White</button><button data-c="r">Random</button><button data-c="b">Black</button>
+      </div>
+      <button id="startBtn" class="big">Play</button>
+    </div>
+
+    <!-- Game -->
+    <div id="gamePanel" class="panel" hidden>
+      <h2 id="oppTitle"></h2>
+      <div id="status">Your move</div>
+      <div id="moveList" class="moves"></div>
+      <div class="btns">
+        <button id="flipBtn">Flip board</button>
+        <button id="resignBtn" class="danger">Resign</button>
+        <button id="reviewBtn" class="big" hidden>Review game</button>
+        <button id="newBtn">New game</button>
+      </div>
+    </div>
+
+    <!-- Review -->
+    <div id="reviewPanel" class="panel" hidden>
+      <h2>Game review</h2>
+      <div id="progress"><div id="progBar"></div><span id="progTxt">Analysing…</span></div>
+      <div id="reviewBody" hidden>
+        <table id="summary"></table>
+        <div id="moveCard"></div>
+        <div class="btns nav">
+          <button id="rFirst">⏮</button><button id="rPrev">◀</button><button id="rNext">▶</button><button id="rLast">⏭</button><button id="rFlip">⇅</button>
+        </div>
+        <div id="rMoves" class="moves"></div>
+        <button id="backBtn">Back to menu</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>Powered by Stockfish.js and chess.js · Use ← → keys in review</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
